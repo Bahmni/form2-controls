@@ -57,6 +57,23 @@ describe('CodedMultiSelectValueMapper', () => {
     expect(value).toEqual(['Breech', 'Transverse']);
   });
 
+  it('should get the selected values when name is a plain string (FHIR shape)', () => {
+    const selectedValues = [
+      { uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech', name: 'Breech' },
+      { uuid: 'c453caa3-3f10-11e4-adec-0800271c1b75', display: 'Transverse', name: 'Transverse' },
+    ];
+    const value = mapper.getValue(codedMultiSelectObsControl, selectedValues);
+
+    expect(value).toEqual(['Breech', 'Transverse']);
+  });
+
+  it('should fall back to display when neither displayString nor name is usable', () => {
+    const selectedValues = [{ uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech' }];
+    const value = mapper.getValue(codedMultiSelectObsControl, selectedValues);
+
+    expect(value).toEqual(['Breech']);
+  });
+
   it('should set value when given option names', () => {
     const values = [
       {
