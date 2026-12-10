@@ -59,8 +59,8 @@ describe('CodedMultiSelectValueMapper', () => {
 
   it('should get the selected values when name is a plain string (FHIR shape)', () => {
     const selectedValues = [
-      { uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech', name: 'Breech' },
-      { uuid: 'c453caa3-3f10-11e4-adec-0800271c1b75', display: 'Transverse', name: 'Transverse' },
+      { uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech Display', name: 'Breech' },
+      { uuid: 'c453caa3-3f10-11e4-adec-0800271c1b75', display: 'Transverse Display', name: 'Transverse' },
     ];
     const value = mapper.getValue(codedMultiSelectObsControl, selectedValues);
 
@@ -68,10 +68,10 @@ describe('CodedMultiSelectValueMapper', () => {
   });
 
   it('should fall back to display when neither displayString nor name is usable', () => {
-    const selectedValues = [{ uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech' }];
+    const selectedValues = [{ uuid: 'c45329de-3f10-11e4-adec-0800271c1b75', display: 'Breech Display' }];
     const value = mapper.getValue(codedMultiSelectObsControl, selectedValues);
 
-    expect(value).toEqual(['Breech']);
+    expect(value).toEqual(['Breech Display']);
   });
 
   it('should set value when given option names', () => {
