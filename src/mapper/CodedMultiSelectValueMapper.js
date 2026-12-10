@@ -8,8 +8,9 @@ export class CodedMultiSelectValueMapper {
     }
     const selectedValues = [];
     value.forEach(selectedValue => {
-      const displayValue = selectedValue.displayString
-        ? selectedValue.displayString : selectedValue.name.name;
+      const { name } = selectedValue;
+      const nameValue = name && name.name ? name.name : name;
+      const displayValue = selectedValue.displayString || nameValue || selectedValue.display;
       selectedValues.push(displayValue);
     });
     return selectedValues;
